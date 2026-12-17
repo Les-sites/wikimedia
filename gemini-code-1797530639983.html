@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxence Rouquet — Wikipédia</title>
+    <style>
+        /* Reset & Base Wikipedia Vector Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f6f6f6;
+        }
+        a {
+            color: #3366cc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        h1, h2, h3 {
+            font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+            font-weight: normal;
+            color: #000;
+        }
+
+        /* Layout */
+        #mw-page-base {
+            height: 5em;
+            background-image: linear-gradient(to bottom, #ffffff 50%, #f6f6f6 100%);
+        }
+        #content {
+            margin-left: 11em;
+            padding: 1.25em 1.5em 1.5em 1.5em;
+            background-color: #ffffff;
+            border: 1px solid #a7d7f9;
+            border-right-width: 0;
+            margin-top: -1px;
+            position: relative;
+            min-height: 85vh;
+        }
+
+        /* Left Sidebar */
+        #mw-panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 11em;
+            padding-top: 1em;
+            font-size: 0.75em;
+        }
+        #p-logo {
+            width: 10em;
+            height: 10em;
+            margin: 0 auto 1em auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .wiki-globe {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffffff, #d9dce0 60%, #a2a9b1 100%);
+            border: 1px solid #a2a9b1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Linux Libertine', Georgia, serif;
+            font-size: 38px;
+            font-weight: bold;
+            color: #202122;
+            box-shadow: inset -4px -4px 10px rgba(0,0,0,0.12);
+            margin-bottom: 6px;
+        }
+        .wiki-wordmark {
+            font-family: 'Linux Libertine', Georgia, serif;
+            font-size: 16px;
+            letter-spacing: 0.05em;
+            color: #202122;
+        }
+        .wiki-tagline {
+            font-size: 9px;
+            color: #54595d;
+        }
+        .portal {
+            margin: 0 0.7em 0 1em;
+            padding: 0.25em 0;
+        }
+        .portal h3 {
+            font-family: sans-serif;
+            font-size: 1em;
+            color: #54595d;
+            font-weight: normal;
+            margin: 0.5em 0 0.25em 0;
+            padding-bottom: 0.17em;
+            border-bottom: 1px solid #d8d8d8;
+        }
+        .portal ul {
+            list-style: none;
+            margin: 0.3em 0 0 0;
+        }
+        .portal li {
+            line-height: 1.5em;
+            margin: 0.15em 0;
+        }
+        .portal li a.active-link {
+            font-weight: bold;
+            color: #202122;
+            text-decoration: none;
+        }
+
+        /* Top Navigation */
+        #mw-head {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            font-size: 0.8em;
+        }
+        #p-personal {
+            position: absolute;
+            top: 0.33em;
+            right: 0.75em;
+        }
+        #p-personal ul {
+            list-style: none;
+            display: flex;
+            gap: 0.75em;
+        }
+        #left-navigation {
+            position: absolute;
+            left: 11em;
+            top: 2.5em;
+            display: flex;
+        }
+        #right-navigation {
+            position: absolute;
+            right: 0;
+            top: 2.5em;
+            display: flex;
+            align-items: flex-end;
+        }
+        .vector-tabs {
+            display: flex;
+            list-style: none;
+            background-image: linear-gradient(to top, #a7d7f9 0, #a7d7f9 1px, transparent 1px);
+        }
+        .vector-tabs li {
+            display: flex;
+            align-items: flex-end;
+            height: 2.5em;
+            border-left: 1px solid #a7d7f9;
+            background-image: linear-gradient(to top, #f6f6f6 0, #e8f2f8 100%);
+        }
+        .vector-tabs li.selected {
+            background: #ffffff;
+            border-bottom: 1px solid #ffffff;
+        }
+        .vector-tabs li a {
+            display: block;
+            padding: 0.5em 0.7em;
+            color: #0645ad;
+        }
+        .vector-tabs li.selected a {
+            color: #202122;
+        }
+        #p-search {
+            margin: 0 0.75em 0.4em 0.75em;
+        }
+        #searchform {
+            display: flex;
+            border: 1px solid #a2a9b1;
+            background: #fff;
+            border-radius: 2px;
+        }
+        #searchInput {
+            border: none;
+            padding: 0.35em 0.5em;
+            font-size: 1em;
+            width: 18em;
+            outline: none;
+        }
+        #searchButton {
+            border: none;
+            background: #f8f9fa;
+            padding: 0 0.6em;
+            cursor: pointer;
+            color: #54595d;
+        }
+
+        /* Article Content */
+        .firstHeading {
+            font-size: 1.8em;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 0.1em;
+            margin-bottom: 0.25em;
+        }
+        .siteSub {
+            font-size: 92%;
+            color: #54595d;
+            margin-bottom: 1.2em;
+        }
+        .page-container p {
+            margin: 0.6em 0;
+        }
+        .page-container h2 {
+            font-size: 1.5em;
+            border-bottom: 1px solid #a2a9b1;
+            margin-top: 1em;
+            margin-bottom: 0.4em;
+            padding-bottom: 0.1em;
+            clear: left;
+        }
+        .mw-editsection {
+            font-family: sans-serif;
+            font-size: 0.6em;
+            font-weight: normal;
+            margin-left: 0.6em;
+        }
+
+        /* Infobox */
+        .infobox {
+            float: right;
+            clear: right;
+            margin: 0 0 1em 1.5em;
+            width: 22em;
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            color: #202122;
+            font-size: 88%;
+            line-height: 1.4em;
+            border-spacing: 3px;
+        }
+        .infobox-title {
+            text-align: center;
+            font-size: 125%;
+            font-weight: bold;
+            background-color: #cedff2;
+            padding: 0.4em;
+        }
+        .infobox-title.red {
+            background-color: #f2dede;
+        }
+        .infobox-subtitle {
+            text-align: center;
+            background-color: #e6f0fa;
+            font-size: 95%;
+            padding: 0.25em;
+            font-style: italic;
+        }
+        .infobox-subtitle.red {
+            background-color: #f9ecec;
+        }
+        .infobox-image {
+            text-align: center;
+            padding: 0.5em;
+        }
+        .infobox-placeholder-img {
+            width: 200px;
+            height: 220px;
+            margin: 0 auto;
+            background: #eaecf0;
+            border: 1px solid #c8ccd1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #54595d;
+            font-size: 12px;
+        }
+        .infobox-header {
+            text-align: center;
+            background-color: #cedff2;
+            font-weight: bold;
+            padding: 0.2em;
+        }
+        .infobox-header.red {
+            background-color: #f2dede;
+        }
+        .infobox th {
+            text-align: left;
+            vertical-align: top;
+            padding: 0.25em 0.4em;
+            width: 38%;
+        }
+        .infobox td {
+            vertical-align: top;
+            padding: 0.25em 0.4em;
+        }
+
+        /* TOC */
+        .toc {
+            display: inline-block;
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 7px 14px;
+            font-size: 95%;
+            margin: 1em 0;
+        }
+        .toc-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 0.4em;
+        }
+        .toc ul {
+            list-style: none;
+            margin: 0;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 0.15em 0;
+        }
+        .tocnumber {
+            color: #202122;
+            margin-right: 0.4em;
+        }
+
+        /* Banner */
+        .bandeau-article {
+            border: 1px solid #a2a9b1;
+            border-left: 10px solid #f28500;
+            background-color: #fbfbfb;
+            padding: 0.6em 1em;
+            margin: 0.8em 0;
+            font-size: 90%;
+            display: flex;
+            align-items: center;
+            gap: 1em;
+        }
+        .bandeau-article.red {
+            border-left-color: #d33;
+        }
+
+        /* Quote */
+        blockquote {
+            border-left: 3px solid #c8ccd1;
+            margin: 1em 2em;
+            padding: 0.2em 1em;
+            font-style: italic;
+            color: #444;
+        }
+
+        /* Table */
+        .wikitable {
+            background-color: #f8f9fa;
+            color: #202122;
+            margin: 1em 0;
+            border: 1px solid #a2a9b1;
+            border-collapse: collapse;
+            font-size: 92%;
+            width: 100%;
+            max-width: 720px;
+        }
+        .wikitable th {
+            background-color: #eaecf0;
+            text-align: center;
+            border: 1px solid #a2a9b1;
+            padding: 0.4em 0.6em;
+        }
+        .wikitable td {
+            border: 1px solid #a2a9b1;
+            padding: 0.4em 0.6em;
+        }
+
+        /* References */
+        .references {
+            font-size: 90%;
+            margin-left: 1.8em;
+        }
+        .references li {
+            margin-bottom: 0.35em;
+        }
+
+        /* Categories */
+        .catlinks {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 0.5em 0.8em;
+            margin-top: 1.5em;
+            font-size: 90%;
+            clear: both;
+        }
+        .catlinks ul {
+            display: inline;
+            list-style: none;
+        }
+        .catlinks li {
+            display: inline;
+            border-left: 1px solid #a2a9b1;
+            padding: 0 0.5em;
+        }
+        .catlinks li:first-child {
+            border-left: none;
+        }
+
+        /* Footer */
+        #footer {
+            margin-left: 11em;
+            padding: 1.25em 1.5em;
+            font-size: 0.75em;
+            color: #202122;
+        }
+        #footer ul {
+            list-style: none;
+            margin: 0.5em 0;
+        }
+        #footer li {
+            display: inline-block;
+            margin-right: 1.2em;
+        }
+
+        /* Visibility helpers */
+        .page-container {
+            display: none;
+        }
+        .page-container.active {
+            display: block;
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mw-page-base"></div>
+
+    <!-- Top Navigation -->
+    <div id="mw-head">
+        <div id="p-personal">
+            <ul>
+                <li>Non connecté</li>
+                <li><a href="#">Discussion</a></li>
+                <li><a href="#">Contributions</a></li>
+                <li><a href="#">Créer un compte</a></li>
+                <li><a href="#">Se connecter</a></li>
+            </ul>
+        </div>
+
+        <div id="left-navigation">
+            <ul class="vector-tabs">
+                <li class="selected" id="tab-article"><a onclick="switchTab('article')">Article</a></li>
+                <li id="tab-talk"><a onclick="switchTab('talk')">Discussion</a></li>
+            </ul>
+        </div>
+
+        <div id="right-navigation">
+            <ul class="vector-tabs">
+                <li class="selected" id="tab-read"><a onclick="switchTab('article')">Lire</a></li>
+                <li id="tab-edit"><a onclick="switchTab('edit')">Modifier</a></li>
+                <li id="tab-history"><a onclick="switchTab('history')">Voir l'historique</a></li>
+            </ul>
+            <div id="p-search">
+                <form id="searchform" onsubmit="handleSearch(event)">
+                    <input type="search" id="searchInput" placeholder="Rechercher (Maxence, Trahisseur)">
+                    <button type="submit" id="searchButton">🔍</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Left Sidebar -->
+    <div id="mw-panel">
+        <div id="p-logo">
+            <div class="wiki-globe">W</div>
+            <div class="wiki-wordmark">Wikipédia</div>
+            <div class="wiki-tagline">L'encyclopédie libre</div>
+        </div>
+
+        <div class="portal">
+            <h3>Articles liés</h3>
+            <ul>
+                <li><a id="nav-maxence" class="active-link" onclick="switchPage('maxence')">Maxence Rouquet</a></li>
+                <li><a id="nav-trahisseur" onclick="switchPage('trahisseur')">Le Trahisseur</a></li>
+            </ul>
+        </div>
+
+        <div class="portal">
+            <ul>
+                <li><a onclick="switchPage('maxence')">Accueil</a></li>
+                <li><a href="#">Portails thématiques</a></li>
+                <li><a onclick="randomPage()">Article au hasard</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="portal">
+            <h3>Contribuer</h3>
+            <ul>
+                <li><a href="#">Débuter sur Wikipédia</a></li>
+                <li><a href="#">Aide</a></li>
+                <li><a href="#">Communauté</a></li>
+                <li><a href="#">Modifications récentes</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="content">
+
+        <!-- ================= PAGE 1 : MAXENCE ROUQUET ================= -->
+        <div id="page-maxence" class="page-container active">
+            <h1 class="firstHeading">Maxence Rouquet</h1>
+            <div class="siteSub">Un article de Wikipédia, l'encyclopédie libre.</div>
+
+            <!-- TAB: ARTICLE -->
+            <div class="tab-panel active" data-tab="article">
+                <div class="bandeau-article">
+                    <div style="font-size: 24px;">⚠️</div>
+                    <div>
+                        <strong>La pertinence de la notoriété de ce sujet est remise en cause</strong> (décembre 2026).<br>
+                        Contrairement à une rumeur persistante, les expressions employées par le sujet sont jugées « lamentables » par l'ensemble du corps étudiant du collège Saint-Exupéry de Bram. Cet article est conservé uniquement à des fins d'archivage des mèmes périmés et de l'imitation passive de TikTok.
+                    </div>
+                </div>
+
+                <table class="infobox">
+                    <tr><td colspan="2" class="infobox-title">Maxence Rouquet</td></tr>
+                    <tr><td colspan="2" class="infobox-subtitle">« L'homme aux 1001 références (lamentables) »</td></tr>
+                    <tr>
+                        <td colspan="2" class="infobox-image">
+                            <div class="infobox-placeholder-img">
+                                <span style="font-size: 38px;">📄</span>
+                                <span style="margin-top: 8px;">Portrait indisponible</span>
+                                <span style="font-size: 10px; color: #72777d;">(En train de recopier une trend TikTok)</span>
+                            </div>
+                            <div style="font-size: 85%; margin-top: 4px; color: #54595d;">Reconstitution schématique de l'absence d'originalité.</div>
+                        </td>
+                    </tr>
+                    <tr><td colspan="2" class="infobox-header">Biographie</td></tr>
+                    <tr><th>Surnom</th><td>L'homme aux 1001 réf (gênantes)<br>Le Perroquet de TikTok</td></tr>
+                    <tr><th>Établissement</th><td>Collège Saint-Exupéry (Bram, Aude)</td></tr>
+                    <tr><th>Activité</th><td>Collégien, imitateur non sollicité</td></tr>
+                    <tr><td colspan="2" class="infobox-header">Caractéristiques notables</td></tr>
+                    <tr><th>Connu pour</th><td>Dire « fourchette » et « salam » sans contexte, recopier les autres, suivre aveuglément TikTok</td></tr>
+                    <tr><th>Document associé</th><td><i>Le Parchemin des Deux Sages</i></td></tr>
+                    <tr><th>Statut</th><td>Tout sauf une légende</td></tr>
+                </table>
+
+                <p>
+                    <strong>Maxence Rouquet</strong> est un élève du collège Saint-Exupéry de Bram (département de l'Aude), principalement connu dans son établissement — non pas pour ses exploits ou son charisme — mais pour son utilisation compulsive de références jugées <strong>lamentables</strong>, gênantes ou totalement hors de propos<sup id="m-cite_ref-1"><a href="#m-cite_note-1">[1]</a></sup>.
+                </p>
+                <p>
+                    S'il a hérité de manière ironique du surnom d'« <strong>homme aux 1001 références</strong> », les observateurs locaux s'accordent à dire qu'il est « <strong>tout sauf une légende</strong> ». Sa réputation repose essentiellement sur la répétition mécanique de mots isolés tels que <em>« fourchette »</em> ou <em>« salam »</em>, sur sa tendance systématique à recopier les blagues et les attitudes des autres élèves, ainsi que sur sa consommation passive de toutes les tendances issues de la plateforme TikTok<sup id="m-cite_ref-2"><a href="#m-cite_note-2">[2]</a></sup>.
+                </p>
+
+                <div class="toc">
+                    <div class="toc-title">Sommaire [<a onclick="toggleToc('toc-list-m', this)">masquer</a>]</div>
+                    <ul id="toc-list-m">
+                        <li><a href="#m-reputation"><span class="tocnumber">1</span> Une réputation bâtie sur le malaise</a></li>
+                        <li><a href="#m-references"><span class="tocnumber">2</span> Répertoire des références lamentables</a></li>
+                        <li><a href="#m-imitation"><span class="tocnumber">3</span> L'art de tout recopier (et l'effet TikTok)</a></li>
+                        <li><a href="#m-parchemin"><span class="tocnumber">4</span> Le Parchemin des Deux Sages</a></li>
+                        <li><a href="#m-notes"><span class="tocnumber">5</span> Notes et références</a></li>
+                    </ul>
+                </div>
+
+                <h2 id="m-reputation">Une réputation bâtie sur le malaise <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <p>
+                    Dans la cour du collège Saint-Exupéry, la présence de Maxence Rouquet se remarque rarement par une invention originale. Ses interventions consistent presque exclusivement à placer des mots dénués de sens ou des citations déjà vues dix fois la veille sur un écran de téléphone.
+                </p>
+                <blockquote>
+                    « Il ne crée rien, il ne comprend même pas toujours la réf, il l'entend quelque part et il la répète toute la journée jusqu'à ce que tout le monde soupire. »
+                    <br><span style="font-style: normal; font-size: 90%;">— Témoignage anonyme, couloir du bâtiment B, Bram.</span>
+                </blockquote>
+
+                <h2 id="m-references">Répertoire des références lamentables <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <table class="wikitable">
+                    <tr>
+                        <th>Expression / Fait d'armes</th>
+                        <th>Origine probable</th>
+                        <th>Réaction habituelle de l'entourage</th>
+                    </tr>
+                    <tr>
+                        <td><strong>« Fourchette »</strong></td>
+                        <td>Dite au hasard, souvent en plein silence ou en milieu de phrase</td>
+                        <td>Incompréhension totale et soupirs collectifs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>« Salam »</strong></td>
+                        <td>Répétée à l'excès à n'importe quel moment de la journée</td>
+                        <td>Lassitude immédiate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>La copie de groupe</strong></td>
+                        <td>Reprise mot pour mot d'une blague faite par un camarade 3 secondes plus tôt</td>
+                        <td>« Oui Maxence, on l'a déjà entendue »</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tendances TikTok</strong></td>
+                        <td>L'algorithme TikTok de la semaine</td>
+                        <td>Gêne de seconde main (<em>cringe</em>)</td>
+                    </tr>
+                </table>
+
+                <h2 id="m-imitation">L'art de tout recopier (et l'effet TikTok) <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <p>
+                    Dès qu'une vidéo virale apparaît sur TikTok, il l'adopte instantanément et la reproduit au collège sans filtre. De même, lorsqu'un autre élève développe une expression locale appréciée, Maxence la recopie presque immédiatement.
+                </p>
+
+                <h2 id="m-parchemin">Le Parchemin des Deux Sages <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <p>
+                    Une rumeur interne fait état d'un « <strong>Parchemin des Deux Sages</strong> » qui aurait regroupé ses références les plus improbables. Les historiens locaux nuancent cette interprétation : les deux sages auraient simplement pris des notes par dépit pour recenser l'ampleur des références lamentables accumulées.
+                </p>
+
+                <h2 id="m-notes">Notes et références <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <ol class="references">
+                    <li id="m-cite_note-1"><a href="#m-cite_ref-1">↑</a> Observation directe dans la cour du collège Saint-Exupéry de Bram, décembre 2026.</li>
+                    <li id="m-cite_note-2"><a href="#m-cite_ref-2">↑</a> « Pourquoi répéter tout TikTok à voix haute n'est pas un trait de personnalité », <em>Cahiers du Malaise Collégien</em>.</li>
+                </ol>
+
+                <div class="catlinks">
+                    <a href="#">Catégories</a> :
+                    <ul>
+                        <li><a href="#">Collège Saint-Exupéry de Bram</a></li>
+                        <li><a href="#">Référence lamentable</a></li>
+                        <li><a onclick="switchPage('trahisseur')">Voir aussi : Le Trahisseur</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB: DISCUSSION -->
+            <div class="tab-panel" data-tab="talk">
+                <h2>Discussion : Maxence Rouquet</h2>
+                <p><strong>Correction majeure du ton (décembre 2026)</strong></p>
+                <p>L'ancienne version laissait entendre qu'il était une légende. Le texte a été corrigé pour refléter ses références lamentables (« fourchette », « salam », copies et tendances TikTok).</p>
+            </div>
+
+            <!-- TAB: EDIT -->
+            <div class="tab-panel" data-tab="edit">
+                <h2>Modification de Maxence Rouquet</h2>
+                <textarea style="width:100%; height:220px; font-family:monospace; padding:8px; margin-top:8px;">{{Infobox Personnalité
+ | nom = Maxence Rouquet
+ | surnom = L'homme aux 1001 références (lamentables)
+ | connu pour = fourchette, salam, recopier les autres, suivre TikTok
+ | statut = tout sauf une légende
+}}</textarea>
+            </div>
+
+            <!-- TAB: HISTORY -->
+            <div class="tab-panel" data-tab="history">
+                <h2>Historique des versions de « Maxence Rouquet »</h2>
+                <ul style="margin-left: 1.5em; margin-top: 0.8em;">
+                    <li><strong>17 décembre 2026</strong> — Fusion avec l'article « Le Trahisseur » dans une page unique et réécriture complète du ton.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 2 : LE TRAHISSEUR ================= -->
+        <div id="page-trahisseur" class="page-container">
+            <h1 class="firstHeading">Le Trahisseur</h1>
+            <div class="siteSub">Un article de Wikipédia, l'encyclopédie libre.</div>
+
+            <!-- TAB: ARTICLE -->
+            <div class="tab-panel active" data-tab="article">
+                <div class="bandeau-article red">
+                    <div style="font-size: 24px;">🚨</div>
+                    <div>
+                        <strong>Alerte haute trahison et instabilité relationnelle</strong> (décembre 2026).<br>
+                        La situation amoureuse du sujet peut changer entre le début et la fin de la lecture de cette phrase.
+                    </div>
+                </div>
+
+                <table class="infobox">
+                    <tr><td colspan="2" class="infobox-title red">Le Trahisseur</td></tr>
+                    <tr><td colspan="2" class="infobox-subtitle red">« Déserteur en peignoir »</td></tr>
+                    <tr>
+                        <td colspan="2" class="infobox-image">
+                            <div class="infobox-placeholder-img">
+                                <span style="font-size: 38px;">🥋</span>
+                                <span style="margin-top: 8px;">Photo indisponible</span>
+                                <span style="font-size: 10px; color: #72777d;">(En peignoir, occupé à trahir)</span>
+                            </div>
+                            <div style="font-size: 85%; margin-top: 4px; color: #54595d;">Représentation symbolique du peignoir officiel.</div>
+                        </td>
+                    </tr>
+                    <tr><td colspan="2" class="infobox-header red">Informations générales</td></tr>
+                    <tr><th>Surnom</th><td>Le Trahisseur<br>L'Homme en Peignoir</td></tr>
+                    <tr><th>Tenue réglementaire</th><td>Peignoir de bain (toutes saisons)</td></tr>
+                    <tr><th>Crime principal</th><td>Haute trahison de sa patrie pour une copine</td></tr>
+                    <tr><td colspan="2" class="infobox-header red">Vie sentimentale</td></tr>
+                    <tr><th>Statut de couple</th><td>Aléatoire (probabilité de changement : 98 %/heure)</td></tr>
+                    <tr><th>Indice de stabilité</th><td>Inférieur aux actions de Donald Trump</td></tr>
+                </table>
+
+                <p>
+                    <strong>Le Trahisseur</strong> est une figure notoire principalement connue pour avoir <strong>trahi sa patrie pour une copine</strong>, abandonnant toute loyauté historique du jour au lendemain sans préavis<sup id="t-cite_ref-1"><a href="#t-cite_note-1">[1]</a></sup>. Il est immédiatement reconnaissable à son choix vestimentaire atypique consistant à <strong>s'habiller en peignoir</strong>, y compris dans des situations où un vêtement de ville classique serait attendu.
+                </p>
+                <p>
+                    Malgré l'ampleur de cette trahison, la relation amoureuse à l'origine de son revirement est considérée par les analystes comme <strong>plus instable et aléatoire que les actions de Donald Trump</strong><sup id="t-cite_ref-2"><a href="#t-cite_note-2">[2]</a></sup>, alternant entre déclarations absolues, ruptures imprévues et réconciliations inexplicables en l'espace d'un seul après-midi.
+                </p>
+
+                <div class="toc">
+                    <div class="toc-title">Sommaire [<a onclick="toggleToc('toc-list-t', this)">masquer</a>]</div>
+                    <ul id="toc-list-t">
+                        <li><a href="#t-trahison"><span class="tocnumber">1</span> La trahison de la patrie</a></li>
+                        <li><a href="#t-peignoir"><span class="tocnumber">2</span> Le culte du peignoir</a></li>
+                        <li><a href="#t-instabilite"><span class="tocnumber">3</span> Une instabilité comparable à la politique américaine</a></li>
+                        <li><a href="#t-notes"><span class="tocnumber">4</span> Notes et références</a></li>
+                    </ul>
+                </div>
+
+                <h2 id="t-trahison">La trahison de la patrie <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <p>
+                    Avant cet événement, rien ne laissait présager une telle défection. Toutefois, dès l'apparition d'une copine dans son entourage, le sujet a renié ses origines, ses amis de longue date et son camp d'origine avec une rapidité déconcertante.
+                </p>
+                <blockquote>
+                    « Il a vendu la patrie avant même le dessert. Le pire, c'est qu'il l'a fait sans même enlever son peignoir. »
+                    <br><span style="font-style: normal; font-size: 90%;">— Ancien allié déçu, décembre 2026.</span>
+                </blockquote>
+
+                <h2 id="t-peignoir">Le culte du peignoir <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <p>
+                    Contrairement au commun des mortels qui réserve le peignoir à la sortie de la douche, Le Trahisseur en a fait sa tenue officielle. Ce choix textile est généralement interprété comme le signe d'un détachement total vis-à-vis des conventions sociales et de la loyauté patriotique.
+                </p>
+
+                <h2 id="t-instabilite">Une instabilité comparable à la politique américaine <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <table class="wikitable">
+                    <tr>
+                        <th>Critère</th>
+                        <th>Actions de Donald Trump</th>
+                        <th>Couple du Trahisseur</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Prévisibilité</strong></td>
+                        <td>Faible</td>
+                        <td>Totalement inexistante</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Changement d'avis en moins d'une heure</strong></td>
+                        <td>Fréquent</td>
+                        <td>Systématique</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tenue lors des crises majeures</strong></td>
+                        <td>Costume cravate</td>
+                        <td>Peignoir froissé</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coût diplomatique</strong></td>
+                        <td>Élevé</td>
+                        <td>Trahison irréversible de la patrie</td>
+                    </tr>
+                </table>
+
+                <h2 id="t-notes">Notes et références <span class="mw-editsection">[<a onclick="switchTab('edit')">modifier</a>]</span></h2>
+                <ol class="references">
+                    <li id="t-cite_note-1"><a href="#t-cite_ref-1">↑</a> Rapport officiel de la cellule de surveillance des défections amoureuses, décembre 2026.</li>
+                    <li id="t-cite_note-2"><a href="#t-cite_ref-2">↑</a> Étude comparative entre l'aléatoire géopolitique et les relations du Trahisseur, <em>Revue des Imprévisibles</em>.</li>
+                </ol>
+
+                <div class="catlinks">
+                    <a href="#">Catégories</a> :
+                    <ul>
+                        <li><a href="#">Haute trahison</a></li>
+                        <li><a href="#">Port du peignoir</a></li>
+                        <li><a onclick="switchPage('maxence')">Voir aussi : Maxence Rouquet</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB: DISCUSSION -->
+            <div class="tab-panel" data-tab="talk">
+                <h2>Discussion : Le Trahisseur</h2>
+                <p>Merci d'arrêter de modifier le statut amoureux toutes les 10 minutes dans l'infobox. La mention « Aléatoire » a été retenue comme consensus définitif.</p>
+            </div>
+
+            <!-- TAB: EDIT -->
+            <div class="tab-panel" data-tab="edit">
+                <h2>Modification de Le Trahisseur</h2>
+                <textarea style="width:100%; height:220px; font-family:monospace; padding:8px; margin-top:8px;">{{Infobox Personnalité
+ | nom = Le Trahisseur
+ | tenue = Peignoir
+ | crime = A trahi sa patrie pour une copine
+ | couple = Plus instable et aléatoire que les actions de Donald Trump
+}}</textarea>
+            </div>
+
+            <!-- TAB: HISTORY -->
+            <div class="tab-panel" data-tab="history">
+                <h2>Historique des versions de « Le Trahisseur »</h2>
+                <ul style="margin-left: 1.5em; margin-top: 0.8em;">
+                    <li><strong>17 décembre 2026</strong> — Création et intégration directe avec la page « Maxence Rouquet ».</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+        <p>La dernière modification de cette page a été faite le 17 décembre 2026 à 19:03.</p>
+        <ul>
+            <li><a href="#">Politique de confidentialité</a></li>
+            <li><a href="#">À propos de Wikipédia</a></li>
+            <li><a href="#">Avertissements</a></li>
+        </ul>
+    </div>
+
+    <script>
+        let currentPage = 'maxence';
+
+        function switchPage(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll('.page-container').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update sidebar active link
+            document.getElementById('nav-maxence').classList.toggle('active-link', pageId === 'maxence');
+            document.getElementById('nav-trahisseur').classList.toggle('active-link', pageId === 'trahisseur');
+
+            // Update page title
+            document.title = (pageId === 'maxence' ? 'Maxence Rouquet' : 'Le Trahisseur') + ' — Wikipédia';
+
+            // Reset to Article tab
+            switchTab('article');
+            window.scrollTo(0, 0);
+        }
+
+        function switchTab(tabName) {
+            const container = document.getElementById('page-' + currentPage);
+            container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            const target = container.querySelector('.tab-panel[data-tab="' + tabName + '"]');
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.vector-tabs li').forEach(li => li.classList.remove('selected'));
+            if (tabName === 'article') {
+                document.getElementById('tab-article').classList.add('selected');
+                document.getElementById('tab-read').classList.add('selected');
+            } else if (tabName === 'talk') {
+                document.getElementById('tab-talk').classList.add('selected');
+            } else if (tabName === 'edit') {
+                document.getElementById('tab-article').classList.add('selected');
+                document.getElementById('tab-edit').classList.add('selected');
+            } else if (tabName === 'history') {
+                document.getElementById('tab-article').classList.add('selected');
+                document.getElementById('tab-history').classList.add('selected');
+            }
+        }
+
+        function toggleToc(listId, btn) {
+            const list = document.getElementById(listId);
+            if (list.style.display === 'none') {
+                list.style.display = 'block';
+                btn.textContent = 'masquer';
+            } else {
+                list.style.display = 'none';
+                btn.textContent = 'afficher';
+            }
+        }
+
+        function randomPage() {
+            switchPage(currentPage === 'maxence' ? 'trahisseur' : 'maxence');
+        }
+
+        function handleSearch(event) {
+            event.preventDefault();
+            const q = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (q.includes('trah') || q.includes('peignoir') || q.includes('trump')) {
+                switchPage('trahisseur');
+            } else if (q.includes('max') || q.includes('fourchette') || q.includes('salam')) {
+                switchPage('maxence');
+            } else {
+                alert('Aucun article trouvé pour « ' + document.getElementById('searchInput').value + ' ». Essayez « Maxence » ou « Trahisseur ».');
+            }
+        }
+    </script>
+</body>
+</html>
